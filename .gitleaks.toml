@@ -1,0 +1,52 @@
+# Exact verified noncredential UI names and public alphabet; default scanner rules retained.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "UI localStorage key name (not an authentication credential)"
+condition = "AND"
+regexTarget = "secret"
+paths = ["(?:^|/)src/3d/src/greasepencil/presets\\.ts$"]
+regexes = ["^p3d\\.gpencil\\.presets$"]
+
+[[allowlists]]
+description = "UI localStorage key name (not an authentication credential)"
+condition = "AND"
+regexTarget = "secret"
+paths = ["(?:^|/)src/3d/src/io/puterfiles\\.ts$"]
+regexes = ["^p3d-puter-launched$"]
+
+[[allowlists]]
+description = "UI localStorage key name (not an authentication credential)"
+condition = "AND"
+regexTarget = "secret"
+paths = ["(?:^|/)src/3d/src/tracking/presets\\.ts$"]
+regexes = ["^p3d\\.clipPresets\\.v1$"]
+
+[[allowlists]]
+description = "public alphabet used to generate tokens, not a token"
+condition = "AND"
+regexTarget = "secret"
+paths = ["(?:^|/)src/contracts/src/lib/util\\.js$"]
+regexes = ["^abcdefghijkmnpqrstuvwxyz23456789$"]
+
+[[allowlists]]
+description = "keyboard shortcut in UI command registry"
+condition = "AND"
+regexTarget = "secret"
+paths = ["(?:^|/)src/notes/src/ui/commands\\.js$"]
+regexes = ["^Alt\\+Shift\\+ArrowLeft$"]
+
+[[allowlists]]
+description = "keyboard shortcut in UI command registry"
+condition = "AND"
+regexTarget = "secret"
+paths = ["(?:^|/)src/notes/src/ui/commands\\.js$"]
+regexes = ["^Alt\\+Shift\\+ArrowUp$"]
+
+[[allowlists]]
+description = "keyboard shortcut in UI command registry"
+condition = "AND"
+regexTarget = "secret"
+paths = ["(?:^|/)src/notes/src/ui/commands\\.js$"]
+regexes = ["^Alt\\+Shift\\+ArrowDown$"]
