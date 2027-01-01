@@ -16,7 +16,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gitleaks-security:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/gitleaks.yml
+
   deploy:
+    needs: gitleaks-security
     runs-on: ubuntu-latest
     defaults:
       run:
